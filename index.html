@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>APA Checklist</title>
+
+<style>
+:root{
+  /* Your palette */
+  --feature:#E4CCCD;        /* Feature Colour */
+  --supp:#A97E78;           /* Supplementary Colour */
+
+  /* Neutrals tuned to match */
+  --bg:#f7f4f4;
+  --card:#ffffff;
+  --border:#eadfdf;
+  --text:#241f1f;
+  --muted:#7b6a68;
+
+  --radius:14px;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(228,204,205,0.55), transparent 55%),
+    var(--bg);
+
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.widget{
+  width:100%;
+  max-width:380px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 10px 22px rgba(0,0,0,0.06);
+  overflow:hidden;
+}
+
+header{
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+
+  background: linear-gradient(180deg, rgba(228,204,205,0.55), rgba(228,204,205,0.18));
+}
+
+h1{
+  font-size:14px;
+  margin:0;
+  font-weight:650;
+  color:var(--text);
+}
+
+.pill{
+  font-size:11px;
+  color:var(--muted);
+  background:rgba(255,255,255,0.75);
+  border:1px solid var(--border);
+  padding:5px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+.progressWrap{
+  padding:10px 14px 0 14px;
+}
+
+.progressText{
+  font-size:11px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+
+.bar{
+  height:6px;
+  background:rgba(228,204,205,0.35);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--supp), rgba(169,126,120,0.75));
+  transition:width .2s ease;
+}
+
+/* READY MESSAGE */
+.readyBanner{
+  margin:10px 14px 0 14px;
+  padding:8px 10px;
+  border-radius:10px;
+  font-size:12px;
+  text-align:center;
+
+  background: rgba(169,126,120,0.14);
+  border: 1px solid rgba(169,126,120,0.28);
+  color: #4b2f2c;
+
+  opacity:0;
+  transform:translateY(-4px);
+  transition:all .25s ease;
+  pointer-events:none;
+}
+
+.readyBanner.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Scroll hint */
+.scrollHint{
+  padding:8px 14px 0 14px;
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.tabs{
+  display:flex;
+  gap:6px;
+  padding:10px 10px 0 10px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.tabs::-webkit-scrollbar{ height:6px; }
+.tabs::-webkit-scrollbar-thumb{
+  background:rgba(169,126,120,0.35);
+  border-radius:999px;
+}
+
+.tab{
+  flex:0 0 auto;
+  border:1px solid var(--border);
+  background: rgba(228,204,205,0.35);
+  color: #5c4745;
+  font-size:11px;
+  padding:6px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.tab.active{
+  background: rgba(169,126,120,0.20);
+  color: #3d2624;
+  border-color: rgba(169,126,120,0.35);
+}
+
+/* Panel */
+.panel{
+  padding:12px;
+}
+
+.panelTitle{
+  font-size:12px;
+  font-weight:650;
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--text);
+}
+
+.panelCount{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.items{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+label.item{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:8px;
+  border-radius:10px;
+  cursor:pointer;
+  border:1px solid transparent;
+}
+
+label.item:hover{
+  background: rgba(228,204,205,0.20);
+  border-color: rgba(228,204,205,0.45);
+}
+
+input[type="checkbox"]{
+  width:14px;
+  height:14px;
+  margin-top:2px;
+  accent-color: var(--supp);
+}
+
+.text{
+  font-size:12px;
+  line-height:1.3;
+  color:var(--text);
+}
+
+.checked .text{
+  text-decoration:line-through;
+  color:rgba(36,31,31,0.45);
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:8px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+
+  background: linear-gradient(180deg, rgba(228,204,205,0.16), rgba(228,204,205,0.06));
+}
+
+button{
+  font-size:11px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--muted);
+  border-radius:10px;
+  padding:6px 10px;
+  cursor:pointer;
+}
+button:hover{
+  color:#2b1e1d;
+  border-color: rgba(169,126,120,0.35);
+}
+</style>
+</head>
+
+<body>
+<div class="widget">
+  <header>
+    <h1>APA 7 Checklist</h1>
+    <div class="pill" id="pill">0/0</div>
+  </header>
+
+  <div class="progressWrap">
+    <div class="progressText">
+      <span id="percent">0% complete</span>
+      <span id="remaining">0 remaining</span>
+    </div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <div class="readyBanner" id="readyBanner">🎉 Ready to submit!</div>
+
+  <div class="scrollHint">Scroll right to view sections →</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="panel">
+    <div class="panelTitle">
+      <span id="panelTitle">—</span>
+      <span class="panelCount" id="panelCount">0/0</span>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+
+  <footer>
+    <button id="resetBtn">Reset</button>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  { key:"format", label:"Formatting", items:[
+    "A4, 2.54 cm margins",
+    "Double-spaced, left-aligned",
+    "Page numbers top right",
+    "Approved font (e.g. Times New Roman 12)",
+    "0.5 inch paragraph indents",
+    "No running head"
+  ]},
+  { key:"title", label:"Title Page", items:[
+    "Title bold + centred (upper half)",
+    "Name, university, course code/name",
+    "Instructor name",
+    "Due date (Day Month Year)"
+  ]},
+  { key:"structure", label:"Headings", items:[
+    "APA heading levels used correctly",
+    "No heading called “Introduction”",
+    "Paragraphs clearly linked to the question"
+  ]},
+  { key:"citations", label:"In-Text", items:[
+    "All claims cited (author + year)",
+    "Quotes include page numbers",
+    "Correct use of et al.",
+    "Every reference cited in text"
+  ]},
+  { key:"refs", label:"References", items:[
+    "New page titled “References” (bold, centred)",
+    "Alphabetical order",
+    "Hanging indents",
+    "Double-spaced",
+    "DOI or URL included where available",
+    "Journal titles + volume italicised"
+  ]},
+  { key:"stats", label:"Stats", items:[
+    "p, M, SD, t, F italicised",
+    "Variables named consistently",
+    "Ethics mentioned if required"
+  ]}
+];
+
+const STORAGE="apa_tabs_state_palette_v1";
+const STORAGE_TAB="apa_tabs_active_palette_v1";
+
+const readyBanner=document.getElementById("readyBanner");
+const tabsEl=document.getElementById("tabs");
+const itemsEl=document.getElementById("items");
+const panelTitle=document.getElementById("panelTitle");
+const panelCount=document.getElementById("panelCount");
+const fill=document.getElementById("fill");
+const pill=document.getElementById("pill");
+const percent=document.getElementById("percent");
+const remaining=document.getElementById("remaining");
+const resetBtn=document.getElementById("resetBtn");
+
+function load(){ return JSON.parse(localStorage.getItem(STORAGE)||"{}"); }
+function save(s){ localStorage.setItem(STORAGE,JSON.stringify(s)); }
+function loadTab(){
+  const k = localStorage.getItem(STORAGE_TAB);
+  return DATA.some(d=>d.key===k) ? k : DATA[0].key;
+}
+function saveTab(k){ localStorage.setItem(STORAGE_TAB,k); }
+
+let active = loadTab();
+
+function totals(state){
+  let total=0,done=0;
+  DATA.forEach(g=>{
+    g.items.forEach((_,i)=>{
+      total++;
+      if(state[`${g.key}:${i}`]) done++;
+    });
+  });
+  return {total,done,remaining:total-done};
+}
+
+function groupTotals(state,key){
+  const g=DATA.find(d=>d.key===key);
+  let done=0;
+  g.items.forEach((_,i)=>{ if(state[`${key}:${i}`]) done++; });
+  return {total:g.items.length,done};
+}
+
+function render(){
+  const state=load();
+
+  tabsEl.innerHTML="";
+  DATA.forEach(g=>{
+    const btn=document.createElement("button");
+    btn.className="tab"+(g.key===active?" active":"");
+    const gt=groupTotals(state,g.key);
+    btn.textContent=`${g.label} ${gt.done}/${gt.total}`;
+    btn.onclick=()=>{ active=g.key; saveTab(active); render(); };
+    tabsEl.appendChild(btn);
+  });
+
+  const group=DATA.find(d=>d.key===active);
+  const gt=groupTotals(state,active);
+
+  panelTitle.textContent=group.label;
+  panelCount.textContent=`${gt.done}/${gt.total}`;
+  itemsEl.innerHTML="";
+
+  group.items.forEach((text,i)=>{
+    const id=`${active}:${i}`;
+
+    const label=document.createElement("label");
+    label.className="item";
+    if(state[id]) label.classList.add("checked");
+
+    const cb=document.createElement("input");
+    cb.type="checkbox";
+    cb.checked=!!state[id];
+    cb.onchange=()=>{
+      const s=load();
+      s[id]=cb.checked;
+      save(s);
+      render();
+    };
+
+    const div=document.createElement("div");
+    div.className="text";
+    div.textContent=text;
+
+    label.appendChild(cb);
+    label.appendChild(div);
+    itemsEl.appendChild(label);
+  });
+
+  const t=totals(state);
+  const pct = t.total ? Math.round((t.done/t.total)*100) : 0;
+
+  fill.style.width = pct + "%";
+  pill.textContent = `${t.done}/${t.total}`;
+  percent.textContent = `${pct}% complete`;
+  remaining.textContent = `${t.remaining} remaining`;
+
+  if(t.total>0 && t.done===t.total){
+    readyBanner.classList.add("show");
+  } else {
+    readyBanner.classList.remove("show");
+  }
+}
+
+resetBtn.onclick=()=>{ localStorage.removeItem(STORAGE); render(); };
+
+render();
+</script>
+</body>
+</html>
